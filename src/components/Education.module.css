@@ -1,48 +1,15 @@
-.list { margin-top: 44px; display: flex; flex-direction: column; gap: 14px; }
-.card {
-  padding: 24px;
-  display: grid; grid-template-columns: 1fr auto;
-  gap: 16px; align-items: start;
-  border-radius: 8px;
-}
-.school { 
-  font-family: var(--serif);
-  font-size: 1rem; 
-  font-weight: 600; 
-  color: var(--t1); 
-  letter-spacing: -0.01em; 
-  margin-bottom: 4px; 
-}
-.degree { 
-  font-size: 0.9rem; 
-  font-weight: 600; 
-  color: var(--accent); 
-  margin-bottom: 6px; 
-}
-.location { 
-  font-size: 0.8rem; 
-  color: var(--t2); 
-  margin-bottom: 12px; 
-}
-.courses { 
-  font-size: 0.85rem; 
-  color: var(--t2); 
-  line-height: 1.7; 
-}
-.courses strong { color: var(--t1); }
-.date {
-  font-family: var(--sans); 
-  font-size: 0.75rem; 
-  color: var(--t2);
-  background: var(--bg-surface); 
-  border: 1px solid var(--border);
-  padding: 6px 14px; 
-  border-radius: 6px; 
-  white-space: nowrap; 
-  height: fit-content;
-  font-weight: 500;
-}
-@media(max-width:640px){
-  .card { grid-template-columns: 1fr; }
-  .date { width: fit-content; }
-}
+.cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 7vw, 96px); }
+.schools, .lead { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+.school, .leadItem { padding: 24px 0; border-bottom: 1px solid var(--border); }
+.date { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--fs-sm); font-weight: 600; color: var(--t1); }
+.place { font-weight: 400; color: var(--t3); }
+.schoolName { margin-top: 8px; font-stretch: 75%; font-weight: 600; font-size: var(--fs-lg); line-height: 1.08; }
+.degree { margin-top: 4px; color: var(--t2); }
+.courses { margin-top: 12px; font-size: 0.9375rem; color: var(--t2); max-width: 60ch; }
+.coursesLabel { font-weight: 600; color: var(--t1); }
+.leadTitle { font-size: 1.0625rem; font-weight: 600; }
+.leadOrg { font-size: 0.86rem; color: var(--t3); }
+.leadDesc { margin: 8px 0 0; color: var(--t2); font-size: 0.94rem; }
+.leadItem :global(.text-link) { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 0.88rem; }
+.ext { width: 14px; height: 14px; }
+@media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }

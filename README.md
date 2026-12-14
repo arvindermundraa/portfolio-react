@@ -1,34 +1,61 @@
 # Portfolio
 
-Personal portfolio site for Arvinder Mundra: experience, education, skills and projects on a single page.
+Personal site for Arvinder Mundra: a home page (experience, skills, education, projects) plus one
+case-study page per flagship project with the key decisions, measured results and test/CI notes.
 
 ## Run locally
 
 ```bash
 npm ci
 npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
+npm run build    # client build + server build + prerender into dist/
+npm run preview  # serve dist/ at http://localhost:4173
 ```
 
 Requires Node.js 20 or newer.
 
+## How it is built
+
+`npm run build` runs three steps:
+
+1. `vite build` builds the client bundle into `dist/`.
+2. `vite build --ssr src/entry-server.jsx` builds a server copy of the app into `dist-ssr/`.
+3. `scripts/prerender.mjs` renders every route to static HTML (`dist/index.html`,
+   `dist/projects/<slug>.html`, `dist/404.html`), with per-page title, description, canonical URL,
+   Open Graph tags, JSON-LD and font preloads, then deletes `dist-ssr/`.
+
+The browser hydrates the prerendered HTML (`src/main.jsx`). There is no client-side router: each
+page is its own HTML file, and Vercel's `cleanUrls` serves `/projects/<slug>` from
+`projects/<slug>.html`.
+
 ## Project structure
 
 ```
-index.html
+index.html                 page template (<!--head--> and <!--app--> are filled by the prerender)
+scripts/prerender.mjs      static rendering of every route
 src/
-  App.jsx              page layout
-  components/          one component per section (Hero, About, Experience,
-                       Education, Skills, Projects, Leadership, Contact, Footer)
-  index.css, App.css   global styles; each component has its own CSS module
-vercel.json            single-page rewrite rule for Vercel
+  data/site.jsx            profile, experience, skills, education, leadership
+  data/projects.js         flagship case studies and coursework projects
+  meta.js                  routes and per-page meta tags / JSON-LD
+  App.jsx                  picks the page for a path
+  pages/                   Home, CaseStudy, NotFound
+  components/              sections, Navbar, ThemeToggle
+  components/charts/       StageBars (retrieval metrics), BarCompare (before/after timings)
+  index.css                design tokens (light and dark), base styles
+public/                    resume.pdf, photo, og.png, favicon, robots.txt, sitemap.xml
 ```
 
-Project cards are defined in `src/components/Projects.jsx`. Each card links to a public repository.
+## Editing content
+
+All text and numbers live in `src/data/`. Every figure should come from the resume or from the
+project's own README/results, so the site and the resume never disagree. To add a case study, add an
+entry to `flagship` in `src/data/projects.js` (it is picked up by the home page, the routes and the
+sitemap's source list; update `public/sitemap.xml` by hand).
 
 ## Tech stack
 
-JavaScript, React 19, Vite, Framer Motion, CSS modules. Deployed on Vercel.
+React 19, Vite, CSS modules, self-hosted IBM Plex Sans (variable, with a width axis). Deployed on
+Vercel.
 
 ## Author
 

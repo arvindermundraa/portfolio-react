@@ -1,117 +1,111 @@
-import { useState } from 'react'
-import FadeIn from './FadeIn'
+import { flagship, coursework } from '../data/projects.js'
+import { ArrowRightIcon, ExternalIcon, GitHubIcon } from './Icons'
 import styles from './Projects.module.css'
 
-const GITHUB_SVG = (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-  </svg>
-)
-
-const projects = [
-  {
-    cat: 'de',
-    title: 'Hospital Ward Epidemic Control (Network Analysis)',
-    gh: 'https://github.com/arvindermundraa/STAT636-Group17-hospital-centrality',
-    bullets: [
-      'Team project (STAT 636): compared degree, betweenness, eigenvector and harmonic centrality for choosing who to isolate',
-      'Weighted SIR simulations on a 75-person hospital contact network; every table reproduces from one R script',
-      'With 10 people isolated, attack rate fell from 17.5% (random) to 4.8-7.0% at low transmission',
-    ],
-    chips: ['R', 'igraph', 'Network Analysis', 'Simulation'],
-  },
-  {
-    cat: 'ml',
-    title: 'Yelp Review Rating Classifier',
-    gh: 'https://github.com/arvindermundraa/yelp-sentiment-analysis',
-    bullets: [
-      'Team project (ECEN 758): 5-class star rating prediction from review text',
-      'BiLSTM vs CNN-BiLSTM in PyTorch with Optuna hyperparameter tuning',
-      'BiLSTM reached 67.62% test accuracy on 50,000 held-out reviews; CNN-BiLSTM 66.68%',
-    ],
-    chips: ['Python', 'PyTorch', 'BiLSTM', 'NLP', 'Optuna'],
-  },
-  {
-    cat: 'ml',
-    title: 'LSTM Stock Price Prediction',
-    gh: 'https://github.com/arvindermundraa/LSTM-Based-Stock-Price-Prediction',
-    bullets: [
-      'Team project (STAT 656): next-day AAPL close from a 30-day window',
-      'Single-layer baseline vs 5-layer stacked LSTM in PyTorch, chronological 80/10/10 split',
-      'Stacked model cut test MAE from $24.45 to $18.44',
-    ],
-    chips: ['Python', 'PyTorch', 'LSTM', 'Pandas', 'NumPy'],
-  },
-  {
-    cat: 'ml',
-    title: 'Customer Segmentation',
-    gh: 'https://github.com/arvindermundraa/customer-segmentation',
-    bullets: [
-      'RFM and behavioural features for 4,306 customers from 541,909 retail transactions',
-      'PCA to 4 components (93.59% of variance), then K-Means, hierarchical clustering and DBSCAN',
-      'K-Means with k=3 selected; a classifier recovered the segments with 99.65% test accuracy',
-    ],
-    chips: ['Python', 'Scikit-Learn', 'K-Means', 'PCA', 'Matplotlib'],
-  },
-]
-
-const FILTERS = [
-  { key: 'all', label: 'All' },
-    { key: 'ml', label: 'Machine Learning' },
-  { key: 'de', label: 'Data & Statistics' },
-]
-
-export default function Projects() {
-  const [active, setActive] = useState('all')
-
-  const visible = projects.filter(p => active === 'all' || p.cat === active)
-
+function Metric({ metric }) {
   return (
-    <section id="projects">
+    <div className={styles.metric}>
+      <div className={styles.metricValue}>
+        {metric.from && (<><span className={styles.from}>{metric.from}</span><ArrowRightIcon className={styles.arrow} /></>)}
+        <span>{metric.to}</span>
+        <span className={styles.unit}>{metric.unit}</span>
+      </div>
+      <p className={styles.metricLabel}>{metric.label}</p>
+    </div>
+  )
+}
+
+// Decorative preview of the case-study chart; the card's metric line already states the result.
+function MiniStages({ stages }) {
+  return (
+    <div className={styles.mini} aria-hidden="true">
+      <p className={styles.miniTitle}>hit@5 by pipeline stage</p>
+      {stages.map((s) => (
+        <div key={s.label} className={styles.miniRow}>
+          <span className={styles.miniLabel}>{s.label}</span>
+          <span className={styles.miniTrack}>
+            <span className={`${styles.miniBar} ${s.bound ? styles.miniBound : ''}`} style={{ width: `${s.hit5 * 100}%` }} />
+          </span>
+          <span className={styles.miniValue}>{s.hit5.toFixed(2)}</span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function SelectedWork() {
+  return (
+    <section id="work" className="section" aria-labelledby="work-title">
       <div className="wrap">
-        <div className={styles.top}>
-          <div>
-            <FadeIn><span className="sec-label">05 — Projects</span></FadeIn>
-            <FadeIn delay={0.06}><h2 className="sec-title">Featured <span>Work</span></h2></FadeIn>
-          </div>
-          <FadeIn delay={0.1}>
-            <div className={styles.filterRow}>
-              {FILTERS.map(f => (
-                <button
-                  key={f.key}
-                  className={`${styles.ftab} ${active === f.key ? styles.on : ''}`}
-                  onClick={() => setActive(f.key)}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-          </FadeIn>
+        <div className="sec-head">
+          <h2 id="work-title" className="sec-title">Selected work</h2>
+          <p className="sec-intro">Four projects with public code and tests. Three have a case study with the problem, the key decisions and measured results.</p>
         </div>
 
-        <div className={styles.grid}>
-          {visible.map((p, i) => (
-            <FadeIn key={p.title} delay={i * 0.06}>
-              <div className={`card ${styles.card}`}>
-                <div className={styles.head}>
-                  <span className={`${styles.badge} ${p.cat === 'ml' ? styles.badgeMl : p.cat === 'de' ? styles.badgeDe : styles.badgeFs}`}>
-                    {p.cat === 'ml' ? 'Machine Learning' : p.cat === 'de' ? 'Data & Statistics' : 'Full-Stack'}
-                  </span>
-                  <a href={p.gh} target="_blank" rel="noopener noreferrer" className={styles.ghLink} aria-label="GitHub">
-                    {GITHUB_SVG}
-                  </a>
-                </div>
-                <div className={styles.title}>{p.title}</div>
-                <ul className={styles.bullets}>
-                  {p.bullets.map((b, bi) => <li key={bi}>{b}</li>)}
-                </ul>
-                <div className={styles.chips}>
-                  {p.chips.map(c => <span key={c} className="chip">{c}</span>)}
-                </div>
+        <div className={styles.featured}>
+          {flagship.map((p, i) => (
+            <article key={p.slug} className={`card ${styles.feature} ${i === 0 ? styles.featureWide : ''}`}>
+              <div className={styles.featureMain}>
+              <h3 className={styles.title}>
+                {p.caseStudy === false ? (
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className={styles.stretch}>{p.title}</a>
+                ) : (
+                  <a href={`/projects/${p.slug}`} className={styles.stretch}>{p.title}</a>
+                )}
+              </h3>
+              <p className={styles.tagline}>{p.tagline}</p>
+              <Metric metric={p.metric} />
+              <div className={`chips ${styles.stack}`}>
+                {p.stack.slice(0, i === 0 ? 7 : 5).map((s) => <span key={s} className="chip">{s}</span>)}
               </div>
-            </FadeIn>
+              <div className={styles.footer}>
+                {p.caseStudy === false ? (
+                  <span className={styles.read}><GitHubIcon /> View the code on GitHub</span>
+                ) : (
+                  <>
+                    <span className={styles.read}>Read the case study</span>
+                    <a href={p.repo} target="_blank" rel="noopener noreferrer" className={styles.repo}>
+                      <GitHubIcon /> Code<span className="sr-only"> for {p.title} on GitHub</span>
+                    </a>
+                  </>
+                )}
+              </div>
+              </div>
+              {i === 0 && p.results?.stages && <MiniStages stages={p.results.stages} />}
+            </article>
           ))}
         </div>
+      </div>
+    </section>
+  )
+}
+
+export function MoreProjects() {
+  return (
+    <section id="more-projects" className="section" aria-labelledby="more-title">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 id="more-title" className="sec-title">Coursework and research</h2>
+        </div>
+        <ul className={styles.list}>
+          {coursework.map((p) => (
+            <li key={p.title} className={styles.row}>
+              <div className={styles.rowMain}>
+                <p className={styles.rowContext}>{p.context}</p>
+                <h3 className={styles.rowTitle}>
+                  <a href={p.repo} target="_blank" rel="noopener noreferrer" className={styles.stretch}>
+                    {p.title}<ExternalIcon className={styles.ext} />
+                  </a>
+                </h3>
+                <p className={styles.rowSummary}>{p.summary}</p>
+              </div>
+              <div className={styles.rowSide}>
+                <p className={styles.rowMetric}>{p.metric}</p>
+                <div className="chips">{p.stack.map((s) => <span key={s} className="chip">{s}</span>)}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

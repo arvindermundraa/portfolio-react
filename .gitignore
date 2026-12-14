@@ -24,3 +24,4 @@ text.pub
 *.njsproj
 *.sln
 *.sw?
+.playwright-mcp
