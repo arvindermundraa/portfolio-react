@@ -7,7 +7,7 @@ export default function Skills() {
       <div className="wrap">
         <div className="sec-head">
           <h2 id="skills-title" className="sec-title">Skills</h2>
-          <p className="sec-intro">Only tools I’ve used in production work or in the projects above.</p>
+          <p className="sec-intro">Only tools I’ve used at work, in the projects above or in student community work.</p>
         </div>
         <div className={styles.grid}>
           {skills.map((g) => (

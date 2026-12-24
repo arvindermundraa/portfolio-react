@@ -64,7 +64,7 @@ export default function Navbar({ home }) {
         </div>
       </div>
 
-      <nav id="mobile-nav" aria-label="Mobile" className={`${styles.mobile} ${open ? styles.mobileOpen : ''}`} hidden={!open}>
+      <nav id="mobile-nav" aria-label="Mobile" className={styles.mobile} hidden={!open}>
         <ul>
           {links.map((l) => (
             <li key={l.id}><a href={href(l.id)} onClick={() => setOpen(false)}>{l.label}</a></li>

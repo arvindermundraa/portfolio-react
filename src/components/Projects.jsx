@@ -39,7 +39,7 @@ export function SelectedWork() {
       <div className="wrap">
         <div className="sec-head">
           <h2 id="work-title" className="sec-title">Selected work</h2>
-          <p className="sec-intro">Four projects with public code and tests. Three have a case study with the problem, the key decisions and measured results.</p>
+          <p className="sec-intro">Four projects with public code and tests. Three have a case study with the problem, the key decisions, and results or security controls.</p>
         </div>
 
         <div className={styles.featured}>
@@ -90,7 +90,7 @@ export function MoreProjects() {
         <ul className={styles.list}>
           {coursework.map((p) => (
             <li key={p.title} className={styles.row}>
-              <div className={styles.rowMain}>
+              <div>
                 <p className={styles.rowContext}>{p.context}</p>
                 <h3 className={styles.rowTitle}>
                   <a href={p.repo} target="_blank" rel="noopener noreferrer" className={styles.stretch}>
