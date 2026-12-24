@@ -51,14 +51,14 @@ export const flagship = [
     caseStudy: false,
     title: 'Live Long, Heart Strong',
     tagline:
-      'A nutrition coaching app for a Texas A&M dietary research study: a React Native client on an async FastAPI and MongoDB backend, with an AI coach that suggests log entries instead of writing them.',
+      'A nutrition coaching app for a Texas A&M dietary research study: React Native on async FastAPI and MongoDB, with revocable JWT logins and per-route rate limits. The AI coach answers nutrition questions from 34 cited entries, and its log suggestions save only after the user confirms.',
     metric: { from: null, to: '650+', unit: 'pytest tests', label: 'in the repository, for a backend of 150+ REST endpoints' },
     stack: ['React Native', 'FastAPI', 'MongoDB', 'Pydantic', 'JWT', 'pytest'],
     repo: `${GH}/HDTW`,
   },
   {
     slug: 'transaction-db-redesign',
-    title: 'High-Volume Transaction Database Redesign',
+    title: 'PostgreSQL Ledger Redesign',
     tagline:
       'A banking ledger rebuilt from a naive single table into a partitioned schema with incremental balance sync, measured on the same 1M+ transactions.',
     metric: { from: '581 ms', to: '130 ms', unit: 'balance sync', label: 'after a 10,000-row batch, with 0 of 50,000 balances differing' },
@@ -69,14 +69,14 @@ export const flagship = [
     approach: [
       { title: 'Watermark-based incremental sync', body: 'ledger.sync_balances() remembers the last synced txn_id and folds in only newer rows, in batches, instead of re-summing history.' },
       { title: 'Partitions + the right index', body: '36 monthly range partitions plus a default, and a composite (account_id, txn_ts DESC) index, so a date-bounded statement reads only the matching months’ indexes.' },
-      { title: 'Integrity in the database', body: 'Foreign keys, CHECK constraints on type and non-zero amount, and a trigger that checks sign against type. A BEFORE INSERT trigger takes a row lock and checks the overdraft limit, counting unsynced activity.' },
+      { title: 'Integrity in the database', body: 'Foreign keys, CHECK constraints on type and non-zero amount, and a trigger that checks sign against type. A BEFORE INSERT trigger checks the overdraft limit, counting unsynced activity; two simultaneous debits can still slip past it (see Trade-offs & next steps).' },
       { title: 'Atomic transfers and a drift check', body: 'ledger.transfer() writes both legs in one statement; ledger.balance_drift() recomputes from scratch and lists any account that disagrees.' },
     ],
     results: {
-      caption: 'PostgreSQL 17.5 with 1,050,000 transactions across 50,000 accounts. Sync: median of 5 runs; statement: median of 200 queries.',
+      caption: 'PostgreSQL 17.5 with 1,050,000 transactions across 50,000 accounts. Sync: median of 5 runs; statement: median of 200 queries, one random account each.',
       comparisons: [
         { label: 'Balance sync after a 10,000-row batch', legacy: 581, redesign: 129.5, unit: 'ms', change: '77.7% less time' },
-        { label: '30-day statement for 200 random accounts', legacy: 45.38, redesign: 0.13, unit: 'ms', change: '99.7% less time' },
+        { label: '30-day statement for one account', legacy: 45.38, redesign: 0.13, unit: 'ms', change: '99.7% less time' },
       ],
       takeaways: [
         'Both designs run on identical data, so the speedup is measured, not estimated.',
@@ -91,16 +91,18 @@ export const flagship = [
     limits: [
       'Inserts pay for the trigger and the extra index; bulk loads disable row triggers the way a nightly import would.',
       'The primary key must include the partition key, so it is (txn_id, txn_ts), with a separate txn_id index for watermark lookups.',
-      'Balances are eventually consistent between syncs; the overdraft check includes unsynced rows.',
+      'Balances lag until the next sync; the overdraft check adds unsynced rows to make up for that.',
+      'Known gap: two debits posted to one account at the same moment can both pass the overdraft check. The second waits for the row lock but still sums the rows it saw before waiting. The fix is to read the unsynced rows in a separate statement after taking the lock.',
+      'Known gap: the watermark assumes transactions commit in id order. One that commits after a sync has passed its id is skipped by later syncs; balance_drift() reports it.',
     ],
   },
   {
     slug: 'secure-banking-platform',
     title: 'Secure Banking Platform',
     tagline:
-      'A multi-tier banking app with stateless JWT auth, RBAC, AES-256-GCM encryption at rest, and transfers that lock accounts in a fixed order and apply a repeated idempotency key only once.',
+      'A multi-tier banking app with JWT auth, RBAC, AES-256-GCM encryption at rest, and transfers that use ordered row locks and idempotency keys.',
     metric: { from: null, to: '14', unit: 'tests', label: 'integration and unit tests covering auth, RBAC, transfers, idempotency and encryption' },
-    stack: ['Java', 'Spring Boot 3.3', 'Spring Security', 'JWT', 'JPA / Hibernate', 'PostgreSQL', 'Angular 18', 'GitHub Actions'],
+    stack: ['Java', 'Spring Boot 3.3', 'Spring Security', 'JWT', 'JPA / Hibernate', 'H2 / PostgreSQL', 'Angular 18', 'GitHub Actions'],
     repo: `${GH}/secure-banking-platform`,
     problem:
       'A banking API has to stay correct when clients retry, when two transfers touch the same accounts at once, and when someone probes for other customers’ data. It also must never store full account numbers or phone numbers in plain text.',
@@ -121,11 +123,14 @@ export const flagship = [
       { area: 'Enumeration', control: 'Identical login errors; 404 for other customers’ accounts' },
     ],
     quality: [
-      '10 MockMvc integration tests against the full Spring context: unauthenticated access, identical login errors, weak passwords, RBAC, overdraft with no partial writes, cross-customer access, idempotent retries, invalid amounts, and phone and full account numbers not stored in plain text',
+      '10 MockMvc integration tests against the full Spring context on in-memory H2: unauthenticated access, identical login errors, weak passwords, RBAC, transfers, overdraft with no partial writes, cross-customer access, idempotent deposit retries, invalid amounts, and phone and full account numbers not stored in plain text',
       '4 unit tests for AES-GCM round trips, unique IVs and tamper detection',
       'GitHub Actions runs the backend tests and the Angular production build on every push',
     ],
-    limits: [],
+    limits: [
+      'Development, tests and CI run on in-memory H2. PostgreSQL is supported through DATABASE_URL, but no automated test runs against it.',
+      'No test runs transfers concurrently or retries a transfer with the same key yet; the lock order and the transfer retry check are in the code but untested.',
+    ],
   },
 ]
 
@@ -142,13 +147,13 @@ export const coursework = [
     title: 'Customer Segmentation',
     context: 'Individual project',
     repo: `${GH}/customer-segmentation`,
-    summary: 'RFM and behavioural features for 4,306 customers from 541,909 transactions; PCA, then K-Means, hierarchical clustering and DBSCAN.',
-    metric: '4 PCA components keep 93.6% of variance; segments recovered with 99.65% test accuracy',
+    summary: 'RFM and behavioral features for 4,306 customers from 541,909 transactions; PCA (4 components, 93.6% of variance), then K-Means, hierarchical clustering and DBSCAN.',
+    metric: 'Chose 3-cluster K-Means; a logistic regression predicts a held-out customer’s cluster label with 99.65% accuracy',
     stack: ['Scikit-Learn', 'K-Means', 'PCA', 'pandas'],
   },
   {
     title: 'LSTM Stock Price Prediction',
-    context: 'Team project, STAT 656',
+    context: '3-person team project, STAT 656',
     repo: `${GH}/LSTM-Based-Stock-Price-Prediction`,
     summary: 'Next-day AAPL close from a 30-day window: single-layer baseline vs a 5-layer stacked LSTM on a chronological 80/10/10 split.',
     metric: 'Stacked model cut test MAE from $24.45 to $18.44',

@@ -80,10 +80,10 @@
 .table { margin-top: 22px; font-size: 0.85rem; }
 .table summary { cursor: pointer; width: fit-content; color: var(--t2); font-weight: 550; }
 .table summary:hover { color: var(--t1); }
-.table table { margin-top: 12px; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tableScroll { margin-top: 12px; overflow-x: auto; }
+.table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .table th, .table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); }
 .table thead th { font-weight: 600; font-size: 0.8125rem; color: var(--t2); }
-.table td { }
 .table tbody th { font-weight: 450; color: var(--t2); }
 
 @media (max-width: 640px) {
@@ -91,4 +91,5 @@
   .axisSpacer { display: none; }
   .panels { grid-template-columns: 1fr; gap: 28px; }
   .tip { display: none; }
+  .table th, .table td { padding: 8px 6px; }
 }

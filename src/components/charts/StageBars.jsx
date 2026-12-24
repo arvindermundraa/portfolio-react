@@ -31,6 +31,10 @@ export default function StageBars({ stages, caption }) {
         </div>
       </div>
 
+      <p className="sr-only" aria-live="polite" aria-atomic="true">
+        {current.label}, {current.desc}. {stages.map((s) => `${s.label}: ${fmt(s[metric])}`).join('; ')}.
+      </p>
+
       <div aria-hidden="true">
         <div className={styles.rows}>
           {stages.map((s) => {
@@ -71,15 +75,17 @@ export default function StageBars({ stages, caption }) {
 
       <details className={styles.table}>
         <summary>View as table</summary>
-        <table>
-          <caption className="sr-only">{caption}</caption>
-          <thead><tr><th scope="col">Setup</th>{METRICS.map((m) => <th key={m.key} scope="col">{m.label}</th>)}</tr></thead>
-          <tbody>
-            {stages.map((s) => (
-              <tr key={s.label}><th scope="row">{s.label}</th>{METRICS.map((m) => <td key={m.key}>{fmt(s[m.key])}</td>)}</tr>
-            ))}
-          </tbody>
-        </table>
+        <div className={styles.tableScroll} role="region" aria-label="Results table" tabIndex={0}>
+          <table>
+            <caption className="sr-only">{caption}</caption>
+            <thead><tr><th scope="col">Setup</th>{METRICS.map((m) => <th key={m.key} scope="col">{m.label}</th>)}</tr></thead>
+            <tbody>
+              {stages.map((s) => (
+                <tr key={s.label}><th scope="row">{s.label}</th>{METRICS.map((m) => <td key={m.key}>{fmt(s[m.key])}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
     </figure>
   )
