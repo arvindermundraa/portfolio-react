@@ -1,3 +1,1 @@
 .footer { border-top: 1px solid var(--border); padding: 28px 0 36px; font-size: 0.84rem; color: var(--t3); }
-.inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
-.built a { font-weight: 500; }
