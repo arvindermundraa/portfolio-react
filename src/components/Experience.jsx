@@ -15,7 +15,7 @@ export default function Experience() {
                 <p className={styles.date}>{job.date}</p>
                 <p className={styles.place}>{job.place}</p>
               </div>
-              <div className={styles.body}>
+              <div>
                 <h3 className={styles.role}>
                   {job.role} <span className={styles.at}>at</span> <span className={styles.company}>{job.company}</span>
                 </h3>

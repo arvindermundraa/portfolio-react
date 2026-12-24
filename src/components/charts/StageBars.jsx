@@ -2,10 +2,10 @@ import { useId, useState } from 'react'
 import styles from './Charts.module.css'
 
 const METRICS = [
-  { key: 'hit1', label: 'hit@1' },
-  { key: 'hit5', label: 'hit@5' },
-  { key: 'hit10', label: 'hit@10' },
-  { key: 'mrr', label: 'MRR@10' },
+  { key: 'hit1', label: 'hit@1', desc: 'share of questions with a gold evidence page in the top 1' },
+  { key: 'hit5', label: 'hit@5', desc: 'share of questions with a gold evidence page in the top 5' },
+  { key: 'hit10', label: 'hit@10', desc: 'share of questions with a gold evidence page in the top 10' },
+  { key: 'mrr', label: 'MRR@10', desc: 'mean of 1/rank of the first gold evidence page in the top 10; 0 if none' },
 ]
 const TICKS = [0, 0.25, 0.5, 0.75, 1]
 const fmt = (v) => v.toFixed(3).replace(/0$/, '')
@@ -31,7 +31,7 @@ export default function StageBars({ stages, caption }) {
         </div>
       </div>
 
-      <div className={styles.plot} aria-hidden="true">
+      <div aria-hidden="true">
         <div className={styles.rows}>
           {stages.map((s) => {
             const v = s[metric]
@@ -66,7 +66,7 @@ export default function StageBars({ stages, caption }) {
             {TICKS.map((t) => <span key={t} style={{ left: `${t * 100}%` }}>{t === 0 ? '0' : t.toFixed(2)}</span>)}
           </div>
         </div>
-        <p className={styles.axisTitle}>{current.label} (share of questions with a gold evidence page in the results)</p>
+        <p className={styles.axisTitle}>{current.label} ({current.desc})</p>
       </div>
 
       <details className={styles.table}>

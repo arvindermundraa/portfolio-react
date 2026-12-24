@@ -10,7 +10,7 @@ export default function Hero() {
   return (
     <section id="top" className={styles.hero} aria-labelledby="hero-title">
       <div className={`wrap ${styles.grid}`}>
-        <div className={styles.copy}>
+        <div>
           <p className={`enter ${styles.status}`} style={d(0)}>
             <span className={styles.dot} aria-hidden="true" />
             {profile.availability}

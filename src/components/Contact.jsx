@@ -39,7 +39,7 @@ export default function Contact() {
         <div className={styles.intro}>
           <h2 id="contact-title" className={`sec-title ${styles.title}`}>Get in touch</h2>
           <p className={styles.lead}>
-            I’m looking for full-time backend, platform or AI engineering roles from January 2027. The fastest way to reach me is email.
+            I’m available now for full-time backend, platform or AI engineering roles, and open to relocation (US). The fastest way to reach me is email.
           </p>
           <a href={`mailto:${profile.email}`} className={styles.email}>{profile.email}</a>
           <ul className={styles.links}>
