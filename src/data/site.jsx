@@ -109,11 +109,6 @@ export const leadership = [
   {
     title: 'Executive Lead, Technical Tracks',
     org: 'My Equation (student-run engineering community), Jul 2021 – Mar 2022',
-    desc: 'Fine-tuned BERT (Hugging Face) and YOLOv5 models in PyTorch for text and image apps and served them from FastAPI endpoints. Wrote Python tooling and cron-scheduled Bash jobs that routed submissions across 13 technical tracks for a 1,200-member community.',
-  },
-  {
-    title: 'Workshop Mentor, Cognitive Applications Using ML & AI',
-    org: 'TechAnalogy, Aug 2021',
-    desc: 'Mentored 400+ participants over a 14-day applied ML/AI workshop, with live instruction and hands-on project guidance in deep learning, NLP and computer vision.',
+    desc: 'Fine-tuned BERT (Hugging Face) and YOLOv5 models in PyTorch for text and image apps and served them from FastAPI endpoints. Wrote Python tooling and cron-scheduled Bash jobs that routed submissions across 13 technical tracks for a 1,200-member community. Mentored 400+ participants in the 14-day TechAnalogy workshop on applied ML/AI, with live instruction and hands-on project guidance in deep learning, NLP and computer vision.',
   },
 ]
