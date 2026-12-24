@@ -1,7 +1,7 @@
 # Portfolio
 
 Personal site for Arvinder Mundra: a home page (experience, skills, education, projects) plus one
-case-study page per flagship project with the key decisions, measured results and test/CI notes.
+case-study page per flagship project with the key decisions, measured results or security controls, and test/CI notes.
 
 ## Run locally
 
@@ -47,8 +47,8 @@ public/                    resume.pdf, photo, og.png, favicon, robots.txt, sitem
 
 ## Editing content
 
-All text and numbers live in `src/data/`. Every figure should come from the resume or from the
-project's own README/results, so the site and the resume never disagree. To add a case study, add an
+All text and numbers live in `src/data/`. Every figure should come from `master-facts.md`,
+the resume, or the project's own code and results. To add a case study, add an
 entry to `flagship` in `src/data/projects.js` (it is picked up by the home page, the routes and the
 sitemap's source list; update `public/sitemap.xml` by hand).
 
