@@ -26,10 +26,10 @@
   width: 100%; padding: 11px 14px; border-radius: var(--r-md);
   font: inherit; font-size: 0.95rem; color: var(--t1);
   background: var(--bg); border: 1px solid var(--t3);
-  transition: border-color 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s;
 }
 .field textarea { resize: vertical; min-height: 120px; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field input:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
 .status { margin-top: 12px; min-height: 1.5em; font-size: 0.88rem; color: var(--good); }
 .error { color: var(--danger); }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }

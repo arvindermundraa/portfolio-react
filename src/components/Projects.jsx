@@ -85,7 +85,7 @@ export function MoreProjects() {
     <section id="more-projects" className="section" aria-labelledby="more-title">
       <div className="wrap">
         <div className="sec-head">
-          <h2 id="more-title" className="sec-title">Coursework and research</h2>
+          <h2 id="more-title" className="sec-title">Coursework projects</h2>
         </div>
         <ul className={styles.list}>
           {coursework.map((p) => (

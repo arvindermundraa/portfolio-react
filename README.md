@@ -1,7 +1,7 @@
 # Portfolio
 
-Personal site for Arvinder Mundra: a home page (experience, skills, education, projects) plus one
-case-study page per flagship project with the key decisions, measured results or security controls, and test/CI notes.
+Personal site for Arvinder Mundra: a home page (experience, skills, education, projects) plus a
+case-study page for three of the four flagship projects with the key decisions, measured results or security controls, and test/CI notes.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ npm run build    # client build + server build + prerender into dist/
 npm run preview  # serve dist/ at http://localhost:4173
 ```
 
-Requires Node.js 20 or newer.
+Requires Node.js 20.19+, 22.13+ or 24+. Unknown URLs return a plain 404 in preview; Vercel serves `dist/404.html`.
 
 ## How it is built
 

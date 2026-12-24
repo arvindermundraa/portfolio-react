@@ -44,13 +44,14 @@ export const experience = [
     bullets: [
       <>Built Java microservices on Spring Boot and Hibernate for the Finance Analytics platform, handling <strong>50,000+ requests a day</strong>, and rewrote the MySQL access paths behind them to cut query latency <strong>40%</strong>.</>,
       <>Migrated legacy authentication services to GCP and rebuilt the login flow around REST contracts and gRPC calls between services, cutting cross-service login latency <strong>25%</strong>.</>,
-      <>Set up change data capture (CDC) from MySQL binlogs through Apache Kafka, and reworked PostgreSQL and MySQL schemas, partitioning and stored procedures behind the Finance Analytics platform.</>,
+      <>Set up change data capture (CDC) from MySQL binlogs through Apache Kafka, and built ETL/ELT pipelines in Python, Java and Spark that load <strong>millions of records a day</strong> into Snowflake and BigQuery.</>,
+      <>Reworked MySQL and PostgreSQL schemas, indexes, partitioning and stored procedures for warehouse consumers, cutting analytical report latency <strong>45%</strong>.</>,
       <>Shipped Docker services to Kubernetes on GCP and AWS through Jenkins CI/CD and Harness, with zero-downtime releases and infrastructure defined in Terraform.</>,
       <>Added SLI/SLO metrics, Datadog monitoring and Splunk log alerts to production services and took on-call shifts, cutting mean time to recovery (MTTR) for critical incidents <strong>30%</strong>.</>,
-      <>Wrote a Python entity-extraction microservice behind REST APIs that turns unstructured text into structured fields.</>,
-      <>Engineered machine learning pipelines on Google Cloud Platform (GCP) that feed multi-million-row financial datasets into model workflows, raising model refresh throughput <strong>40%</strong>.</>,
+      <>Wrote JUnit tests first, documented designs and runbooks, and reviewed teammates’ code for PII masking, JWT auth and role-based access.</>,
+      <>Engineered machine learning pipelines on GCP that feed multi-million-row financial datasets into model workflows, raising model refresh throughput <strong>40%</strong>, and wrote a Python entity-extraction microservice that turns unstructured text into structured fields.</>,
     ],
-    stack: ['Java', 'Spring Boot', 'Hibernate', 'gRPC', 'Apache Kafka', 'MySQL', 'PostgreSQL', 'GCP', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'Harness', 'Datadog', 'Splunk'],
+    stack: ['Java', 'Python', 'Spring Boot', 'Hibernate', 'gRPC', 'Apache Kafka', 'Spark', 'MySQL', 'PostgreSQL', 'Snowflake', 'BigQuery', 'GCP', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins', 'Harness', 'Datadog', 'Splunk'],
   },
   {
     company: 'Call Health Services',
@@ -58,7 +59,7 @@ export const experience = [
     place: 'Hyderabad, India',
     date: 'Mar 2023 – Apr 2023',
     bullets: [
-      <>Automated ingestion of raw healthcare records with Python and REST APIs into analysis-ready formats, saving <strong>15+ hours a week</strong> of manual data entry.</>,
+      <>Automated ingestion of raw healthcare records with Python and REST APIs, saving <strong>15+ hours a week</strong> of manual data entry.</>,
       <>Built a medspaCy named-entity-recognition pipeline that pulls diagnoses from unstructured medical records, cutting manual data staging <strong>85%</strong>.</>,
     ],
     stack: ['Python', 'REST APIs', 'medspaCy', 'SQL'],
@@ -66,10 +67,10 @@ export const experience = [
 ]
 
 export const skills = [
-  { group: 'Languages', items: ['Java', 'Python', 'SQL', 'Bash', 'R'] },
-  { group: 'Backend', items: ['Spring Boot', 'Hibernate / JPA', 'JWT', 'REST APIs', 'gRPC', 'Microservices', 'Apache Kafka', 'FastAPI', 'Spring Security', 'Angular', 'React Native'] },
-  { group: 'Databases', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'PL/pgSQL', 'Stored procedures', 'Indexing', 'Partitioning', 'CDC'] },
-  { group: 'Cloud & DevOps', items: ['GCP', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins CI/CD', 'Harness', 'GitHub Actions', 'Git', 'Datadog', 'Splunk', 'SLI/SLO monitoring', 'JUnit', 'pytest'] },
+  { group: 'Languages', items: ['Java', 'Python', 'SQL', 'TypeScript', 'Bash', 'R'] },
+  { group: 'Backend & frontend', items: ['Spring Boot', 'Hibernate / JPA', 'JWT', 'REST APIs', 'gRPC', 'Microservices', 'Apache Kafka', 'FastAPI', 'Spring Security', 'Angular', 'React Native'] },
+  { group: 'Databases & data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Snowflake', 'BigQuery', 'Spark', 'PL/pgSQL', 'Stored procedures', 'Indexing', 'Partitioning', 'CDC'] },
+  { group: 'Cloud & DevOps', items: ['GCP', 'AWS', 'Docker', 'Kubernetes', 'Terraform', 'Jenkins CI/CD', 'Harness', 'GitHub Actions', 'Git', 'Datadog', 'Splunk', 'SLI/SLO monitoring', 'JUnit', 'MockMvc', 'pytest'] },
   { group: 'AI & retrieval', items: ['Claude API', 'Tool calling', 'Agents', 'RAG', 'Hybrid search (BM25 + LSA)', 'Reciprocal rank fusion', 'LLM-as-judge evaluation'] },
   { group: 'ML & data science', items: ['PyTorch', 'Hugging Face Transformers', 'Scikit-Learn', 'Optuna', 'NER (medspaCy)', 'PCA & clustering', 'pandas', 'NumPy'] },
 ]
@@ -88,6 +89,7 @@ export const education = [
       'Statistical Foundations of Data Science (STAT 650)',
       'Statistical Computing with R & Python (STAT 654)',
       'Applied Analytics (STAT 656)',
+      'Applied Multivariate Analysis and Statistical Learning (STAT 636)',
     ],
   },
   {

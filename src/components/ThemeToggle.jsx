@@ -10,6 +10,8 @@ export default function ThemeToggle({ className = '' }) {
   const toggle = () => {
     const next = currentTheme() === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = next
+    // Browser bar color: index.html does the same for a saved theme on load.
+    document.querySelectorAll('meta[data-scheme]').forEach((m) => { m.media = m.dataset.scheme === next ? 'all' : 'not all' })
     try { localStorage.setItem('theme', next) } catch { /* private mode */ }
   }
   return (

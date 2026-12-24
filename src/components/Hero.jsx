@@ -16,7 +16,7 @@ export default function Hero() {
             {profile.availability}
           </p>
           <h1 id="hero-title" className={`enter ${styles.name}`} style={d(60)}>
-            Arvinder<br />Mundra
+            Arvinder{' '}<br />Mundra
           </h1>
           <p className={`enter ${styles.role}`} style={d(160)}>
             {profile.role}, {profile.focus}

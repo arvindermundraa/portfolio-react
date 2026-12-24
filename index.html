@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--head-->
-    <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1622" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef1f4" media="(prefers-color-scheme: light)" data-scheme="light" />
+    <meta name="theme-color" content="#0e1622" media="(prefers-color-scheme: dark)" data-scheme="dark" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
-      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t } catch (e) {}
+      try { var t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') { document.documentElement.dataset.theme = t; document.querySelectorAll('meta[data-scheme]').forEach(function (m) { m.media = m.dataset.scheme === t ? 'all' : 'not all' }) } } catch (e) {}
     </script>
   </head>
   <body>

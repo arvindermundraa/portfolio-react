@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import styles from './Charts.module.css'
 
 const fmt = (v) => (v < 1 ? v.toFixed(2) : v >= 100 ? Math.round(v).toString() : v.toFixed(1))
@@ -5,10 +6,11 @@ const fmt = (v) => (v < 1 ? v.toFixed(2) : v >= 100 ? Math.round(v).toString() :
 // Two measures on very different scales, so each gets its own panel and axis
 // rather than one shared (or dual) axis.
 export default function BarCompare({ comparisons, caption }) {
+  const id = useId()
   return (
-    <figure className={styles.figure}>
+    <figure className={styles.figure} aria-labelledby={`${id}-cap`}>
       <div className={styles.toolbar}>
-        <p className={styles.caption}>{caption}</p>
+        <p id={`${id}-cap`} className={styles.caption}>{caption}</p>
         <ul className={styles.legend} aria-hidden="true">
           <li><span className={`${styles.swatch} ${styles.swatchContext}`} />Legacy schema</li>
           <li><span className={styles.swatch} />Redesign</li>
@@ -46,20 +48,22 @@ export default function BarCompare({ comparisons, caption }) {
 
       <details className={styles.table}>
         <summary>View as table</summary>
-        <table>
-          <caption className="sr-only">{caption}</caption>
-          <thead><tr><th scope="col">Operation</th><th scope="col">Legacy</th><th scope="col">Redesign</th><th scope="col">Change</th></tr></thead>
-          <tbody>
-            {comparisons.map((c) => (
-              <tr key={c.label}>
-                <th scope="row">{c.label}</th>
-                <td>{fmt(c.legacy)} {c.unit}</td>
-                <td>{fmt(c.redesign)} {c.unit}</td>
-                <td>{c.change}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className={styles.tableScroll} role="region" aria-label="Results table" tabIndex={0}>
+          <table>
+            <caption className="sr-only">{caption}</caption>
+            <thead><tr><th scope="col">Operation</th><th scope="col">Legacy</th><th scope="col">Redesign</th><th scope="col">Change</th></tr></thead>
+            <tbody>
+              {comparisons.map((c) => (
+                <tr key={c.label}>
+                  <th scope="row">{c.label}</th>
+                  <td>{fmt(c.legacy)} {c.unit}</td>
+                  <td>{fmt(c.redesign)} {c.unit}</td>
+                  <td>{c.change}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
     </figure>
   )

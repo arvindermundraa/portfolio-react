@@ -28,7 +28,7 @@ export function pageMeta(path) {
     return {
       title: 'Arvinder Mundra · Software Engineer, backend systems & AI',
       description:
-        'Software engineer with two years of Java/Spring Boot microservices on GCP at Dun & Bradstreet and an M.S. in Data Science from Texas A&M (Dec 2026). Projects: a RAG agent over SEC filings, a nutrition coaching app for a research study, a partitioned PostgreSQL ledger and a secure banking API.',
+        'Software engineer, backend and AI: two years of Java and Spring Boot microservices on GCP at Dun & Bradstreet, and an M.S. in Data Science from Texas A&M.',
       url: `${SITE_URL}/`,
       type: 'profile',
       image: IMAGE,
